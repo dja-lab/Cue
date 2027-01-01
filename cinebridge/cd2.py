@@ -145,7 +145,8 @@ class CD2:
             # Duplicate, quota and other provider errors can have side effects: reconcile first.
             raise ValueError("CD2 未确认任务提交，需要核对远端任务")
 
-    def status(self, info_hash, folder):
+    def status(self, info_hash, folder, remote_id=""):
+        # CD2 matches tasks by info_hash; remote_id is accepted for adapter symmetry.
         # Legacy listing reads the entire account and times out on large libraries.
         # Check recent tasks first, then resume a bounded scan across subsequent ticks.
         norm_folder = normalize_cloud_path(folder, default="/")

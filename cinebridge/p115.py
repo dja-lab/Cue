@@ -382,7 +382,8 @@ class P115Direct:
         self._task_pages_cache[page] = res
         return res
 
-    def status(self, info_hash: str, folder: str = "") -> dict:
+    def status(self, info_hash: str, folder: str = "", remote_id: str = "") -> dict:
+        # 115 matches tasks by info_hash; remote_id is accepted for adapter symmetry.
         target = (info_hash or "").lower()
         page = 1
         max_page = 10
